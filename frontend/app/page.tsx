@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useA11y } from "./providers";
+import LandingPage from "./components/LandingPage";
 import AccessibilityControls from "./components/AccessibilityControls";
 import TranslationHub from "./components/TranslationHub";
 import StadiumNavigator from "./components/StadiumNavigator";
@@ -14,6 +15,7 @@ export default function Home() {
   const { sessionId } = useA11y();
   const [activeTab, setActiveTab] = useState<TabName>("translation");
   const [isOnline, setIsOnline] = useState(true);
+  const [showLanding, setShowLanding] = useState(true);
 
   // Register service worker and listen to offline statuses
   useEffect(() => {
@@ -42,7 +44,9 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="container" id="main-content-area">
+    <>
+      {showLanding && <LandingPage onEnter={() => setShowLanding(false)} />}
+      <main className="container" id="main-content-area">
       
       {/* Header and Branding Banner */}
       <header style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "1.5rem", marginBottom: "2rem", borderBottom: "1px solid var(--border-color)", paddingBottom: "1.5rem" }}>
@@ -159,5 +163,6 @@ export default function Home() {
       </footer>
 
     </main>
+    </>
   );
 }
