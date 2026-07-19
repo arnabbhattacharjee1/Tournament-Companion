@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useA11y } from "../providers";
-import { Eye, Type, Volume2, HelpCircle } from "lucide-react";
+import { Eye, Type } from "lucide-react";
 
 export default function AccessibilityControls() {
   const { textScale, setTextScale, highContrast, setHighContrast } = useA11y();
@@ -12,81 +12,81 @@ export default function AccessibilityControls() {
   };
 
   return (
-    <section 
-      className="panel" 
-      style={{ marginBottom: "1.5rem", borderLeft: "4px solid var(--accent-secondary)" }}
+    <div 
+      style={{ 
+        display: "flex", 
+        alignItems: "center", 
+        gap: "1.25rem", 
+        background: "var(--bg-tertiary)", 
+        border: "2px solid var(--border-color)", 
+        padding: "0.5rem 1rem", 
+        borderRadius: "8px",
+        boxShadow: "var(--glass-shadow)"
+      }}
       aria-label="Accessibility Settings"
     >
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5rem", alignItems: "center", justifyContent: "space-between" }}>
-        
-        {/* Font Scaling Slider */}
-        <div style={{ display: "flex", alignItems: "center", gap: "1rem", flex: "1 1 280px" }}>
-          <Type size={20} className="text-secondary" aria-hidden="true" />
-          <div style={{ flex: 1 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.25rem" }}>
-              <label htmlFor="text-scale-slider" style={{ fontWeight: 600, color: "var(--text-primary)" }}>
-                Text Size: {Math.round(textScale * 100)}%
-              </label>
-              <span className="text-muted" style={{ fontSize: "0.85em" }}>WCAG 2.1 AA</span>
-            </div>
-            <input
-              type="range"
-              id="text-scale-slider"
-              min="1.0"
-              max="1.5"
-              step="0.15"
-              value={textScale}
-              onChange={handleScaleChange}
-              style={{ width: "100%", accentColor: "var(--accent-secondary)", cursor: "pointer" }}
-              aria-valuemin={100}
-              aria-valuemax={150}
-              aria-valuenow={Math.round(textScale * 100)}
-              aria-valuetext={`${Math.round(textScale * 100)} percent text size`}
-            />
-          </div>
-        </div>
-
-        {/* High Contrast Mode Toggle */}
-        <div style={{ display: "flex", alignItems: "center", gap: "1rem", flex: "1 1 200px", justifyContent: "flex-end" }}>
-          <Eye size={20} className="text-secondary" aria-hidden="true" />
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <label htmlFor="high-contrast-toggle" style={{ fontWeight: 600, cursor: "pointer", color: "var(--text-primary)" }}>
-              High Contrast Theme
-            </label>
-            <button
-              id="high-contrast-toggle"
-              role="switch"
-              aria-checked={highContrast}
-              onClick={() => setHighContrast(!highContrast)}
-              style={{
-                width: "48px",
-                height: "26px",
-                borderRadius: "13px",
-                backgroundColor: highContrast ? "var(--accent-success)" : "rgba(255, 255, 255, 0.15)",
-                border: "2px solid var(--text-primary)",
-                position: "relative",
-                cursor: "pointer",
-                transition: "background-color 0.2s",
-                padding: 0
-              }}
-            >
-              <span
-                style={{
-                  width: "18px",
-                  height: "18px",
-                  borderRadius: "50%",
-                  backgroundColor: highContrast ? "#000000" : "#ffffff",
-                  position: "absolute",
-                  top: "2px",
-                  left: highContrast ? "24px" : "2px",
-                  transition: "left 0.2s"
-                }}
-              />
-            </button>
-          </div>
-        </div>
-
+      {/* Font Scaling Slider */}
+      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+        <Type size={16} className="text-secondary" aria-hidden="true" />
+        <label htmlFor="text-scale-slider" style={{ fontSize: "0.85em", fontWeight: 600, color: "var(--text-primary)", whiteSpace: "nowrap" }}>
+          Text: {Math.round(textScale * 100)}%
+        </label>
+        <input
+          type="range"
+          id="text-scale-slider"
+          min="1.0"
+          max="1.5"
+          step="0.15"
+          value={textScale}
+          onChange={handleScaleChange}
+          style={{ width: "70px", accentColor: "var(--accent-secondary)", cursor: "pointer", height: "4px" }}
+          aria-valuemin={100}
+          aria-valuemax={150}
+          aria-valuenow={Math.round(textScale * 100)}
+          aria-valuetext={`${Math.round(textScale * 100)} percent text size`}
+        />
       </div>
-    </section>
+
+      {/* Vertical divider line */}
+      <div style={{ width: "1px", height: "16px", backgroundColor: "var(--border-color)" }} />
+
+      {/* High Contrast Mode Toggle */}
+      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+        <Eye size={16} className="text-secondary" aria-hidden="true" />
+        <label htmlFor="high-contrast-toggle" style={{ fontSize: "0.85em", fontWeight: 600, cursor: "pointer", color: "var(--text-primary)", whiteSpace: "nowrap" }}>
+          Contrast
+        </label>
+        <button
+          id="high-contrast-toggle"
+          role="switch"
+          aria-checked={highContrast}
+          onClick={() => setHighContrast(!highContrast)}
+          style={{
+            width: "36px",
+            height: "20px",
+            borderRadius: "10px",
+            backgroundColor: highContrast ? "var(--accent-success)" : "rgba(255, 255, 255, 0.15)",
+            border: "1.5px solid var(--text-primary)",
+            position: "relative",
+            cursor: "pointer",
+            padding: 0,
+            transition: "background-color 0.2s"
+          }}
+        >
+          <span
+            style={{
+              width: "12px",
+              height: "12px",
+              borderRadius: "50%",
+              backgroundColor: highContrast ? "#000000" : "#ffffff",
+              position: "absolute",
+              top: "2px",
+              left: highContrast ? "18px" : "2px",
+              transition: "left 0.2s"
+            }}
+          />
+        </button>
+      </div>
+    </div>
   );
 }

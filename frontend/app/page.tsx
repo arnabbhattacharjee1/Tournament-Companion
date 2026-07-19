@@ -57,14 +57,17 @@ export default function Home() {
           </p>
         </div>
         
-        {/* Session Badge & Status */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "0.25rem" }}>
-          <span style={{ fontSize: "0.8em", color: "var(--text-muted)", fontFamily: "monospace" }}>
-            SESSION: {sessionId || "connecting..."}
-          </span>
-          <span style={{ fontSize: "0.8em", color: "var(--text-muted)", textTransform: "uppercase" }}>
-            Host: GCP Cloud Run
-          </span>
+        {/* Right side corner items (Accessibility Controls and Session badge) */}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "0.75rem" }}>
+          <AccessibilityControls />
+          <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+            <span style={{ fontSize: "0.8em", color: "var(--text-muted)", fontFamily: "monospace" }}>
+              SESSION: {sessionId || "connecting..."}
+            </span>
+            <span style={{ fontSize: "0.8em", color: "var(--text-muted)", textTransform: "uppercase" }}>
+              Host: GCP Cloud Run
+            </span>
+          </div>
         </div>
       </header>
 
@@ -78,8 +81,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* Accessibility Controller Row */}
-      <AccessibilityControls />
+
 
       {/* Primary Navigation Tabs */}
       <nav className="tabs-container" aria-label="Feature Tabs">
