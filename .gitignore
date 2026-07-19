@@ -1,0 +1,16 @@
+# Python Virtual Environments & Caches
+backend/venv/
+backend/.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node.js Build Output & Packages
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# System Files
+.DS_Store
+Thumbs.db

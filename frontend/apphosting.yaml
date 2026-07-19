@@ -1,0 +1,14 @@
+# Firebase App Hosting Configuration
+# https://firebase.google.com/docs/app-hosting
+
+# Settings for building the app
+buildConfig:
+  nodeVersion: "22"
+
+# Settings for running the app
+runConfig:
+  concurrency: 80
+  cpu: 1
+  memoryLimit: 512Mi
+  minInstances: 0
+  maxInstances: 10
